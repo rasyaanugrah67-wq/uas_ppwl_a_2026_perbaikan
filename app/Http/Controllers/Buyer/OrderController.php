@@ -58,7 +58,7 @@ class OrderController extends Controller
         return redirect()->route('buyer.orders.index')
             ->with('success', 'Pesanan berhasil dikirim! Cek email Anda untuk konfirmasi.');
     }
-
+    
     // Buyer hanya boleh membatalkan pesanan miliknya yang masih Pending
     public function destroy(Request $request, Order $order)
     {

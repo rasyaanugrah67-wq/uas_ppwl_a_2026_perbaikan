@@ -13,7 +13,7 @@
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
                     <thead class="table-light">
-                        <tr><th>Mobil</th><th>Harga</th><th>Tanggal</th><th>Status</th><th></th></tr>
+                        <tr><th>Mobil</th><th>Harga</th><th>Tanggal</th><th>KTP</th><th>Status</th><th></th></tr>
                     </thead>
                     <tbody>
                         @forelse ($orders as $order)
@@ -26,6 +26,7 @@
                                 </td>
                                 <td>{{ rupiah($order->car->price) }}</td>
                                 <td>{{ tanggal($order->created_at) }}</td>
+                                <td><a href="{{ route('buyer.orders.document', $order) }}" target="_blank" rel="noopener">Lihat</a></td>
                                 <td><span class="badge bg-{{ $order->warna_status }}">{{ $order->status_indo }}</span></td>
                                 <td class="text-end">
                                     @if ($order->status === 'Pending')
@@ -38,7 +39,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="5" class="text-center text-muted py-4">
+                            <tr><td colspan="6" class="text-center text-muted py-4">
                                 Belum ada pesanan. <a href="{{ route('home') }}">Lihat katalog</a>
                             </td></tr>
                         @endforelse

@@ -42,6 +42,7 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'isBuyer'])->prefix('saya')->name('buyer.')->group(function () {
     Route::get('/pesanan', [BuyerOrderController::class, 'index'])->name('orders.index');
     Route::post('/mobil/{car}/pesan', [BuyerOrderController::class, 'store'])->name('orders.store');
+    Route::get('/pesanan/{order}/ktp', [BuyerOrderController::class, 'document'])->name('orders.document');
     Route::delete('/pesanan/{order}', [BuyerOrderController::class, 'destroy'])->name('orders.destroy');
 });
 
